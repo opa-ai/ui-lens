@@ -22,9 +22,9 @@ beyond that turn are decisions for your host.
 1. Give your coding assistant the [setup skill](../skills/setup-app-context/SKILL.md)
    and ask it to document a specific screen or workflow from the application
    checkout.
-2. Review the generated `ui-leans/app-context.json` in the application
+2. Review the generated `ui-lens/app-context.json` in the application
    directory. In a monorepo it belongs under the app, such as
-   `apps/<app>/ui-leans/app-context.json`.
+   `apps/<app>/ui-lens/app-context.json`.
 3. Provide the reviewed JSON to the host that serves the assistant. The
    checked-in file is the source for deployment. A file-based host can mount a
    copy at `<guide-root>/<organization-id>/<agent-id>/app-context.json` and

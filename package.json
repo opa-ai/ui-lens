@@ -2,6 +2,19 @@
   "name": "@opa-ai/ui-lens",
   "version": "0.1.0",
   "description": "Browser UI context for LLMs: semantic Markdown snapshots with retained text selection, hover, and pointer context.",
+  "keywords": [
+    "typescript",
+    "javascript",
+    "llm",
+    "ai-agents",
+    "agent-tools",
+    "markdown",
+    "browser",
+    "dom",
+    "accessibility",
+    "bun",
+    "playwright"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/opa-ai/ui-lens.git"

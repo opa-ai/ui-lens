@@ -3,7 +3,7 @@ name: setup-app-context
 description: Create or refresh a reviewed application guide for the host's getAppContext tool. Use when documenting how features or workflows work in an app that uses UI Lens.
 ---
 
-Write the guide to `ui-leans/app-context.json` inside the application directory.
+Write the guide to `ui-lens/app-context.json` inside the application directory.
 In a monorepo, use the directory of the app being documented. Start with the
 workflows the developer asked to cover.
 
