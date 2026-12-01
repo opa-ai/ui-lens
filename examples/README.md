@@ -1,9 +1,15 @@
 # UI Lens examples
 
-The examples run locally with synthetic shipment data and require no account
-or model API key.
+UI Lens has one dispatch board demo with two modes. Both use the same board
+and synthetic shipment data. The demo runs locally without an account or
+model API key.
 
-## Read the dispatch board from a harness
+- [Standalone browser demo](#standalone-browser-demo) lets you try UI Lens
+  reads and actions using buttons beside the board.
+- [Paired harness](#paired-harness) lets you call UI Lens tools from a second
+  terminal. A local bridge forwards those calls to the browser tab.
+
+## Start the demo
 
 From the UI Lens source checkout, use Bun 1.4.4 and Node.js 24.
 
@@ -11,6 +17,10 @@ From the UI Lens source checkout, use Bun 1.4.4 and Node.js 24.
 bun install --frozen-lockfile
 bun run demo
 ```
+
+The server prints a URL for each mode. Open the URL for the mode you want to try.
+
+## Paired harness
 
 1. Open the **Paired harness** URL printed by the server. The tab opens a
    WebSocket to the local bridge and displays **Connected to the local harness**.
@@ -25,7 +35,7 @@ forwards the request over the tab's WebSocket and returns the tab's reply to
 the command. The page captures on demand. For an edit requiring approval or
 a tooltip lookup, follow the [harness walkthrough](harness/README.md).
 
-## Try the browser controls
+## Standalone browser demo
 
 Open the **Standalone browser demo** URL from the same server to call the
 browser APIs directly with the buttons beside the board.
