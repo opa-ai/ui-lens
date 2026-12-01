@@ -8,7 +8,7 @@ frontend framework and has zero runtime dependencies. Your app decides when to
 capture and what to send to the model. Captures are read-only by default;
 actions and tooltip inspection are opt-in.
 
-[Why UI Lens](#why-ui-lens) · [Quick start](#quick-start) · [Capabilities](#capabilities) · [Integrate with an agent harness](#integrate-with-an-agent-harness) · [Runnable examples](examples/README.md) · [API reference](docs/reference.md)
+[Why UI Lens](#why-ui-lens) · [Quick start](#quick-start) · [Capabilities](#capabilities) · [Integrate with an agent harness](#integrate-with-an-agent-harness) · [Runnable examples](https://github.com/opa-ai/ui-lens/blob/main/examples/README.md) · [API reference](https://github.com/opa-ai/ui-lens/blob/main/docs/reference.md)
 
 ## What the model receives
 
@@ -17,7 +17,7 @@ Markdown alongside the surrounding headings, values, and controls. In this
 example, the model can use the selected card and its column heading to answer
 “What stage is this deal in?”
 
-![A pipeline board with a card title selected on the left and the exact model context on the right](docs/media/page-and-context.png)
+![A pipeline board with a card title selected on the left and the exact model context on the right](https://raw.githubusercontent.com/opa-ai/ui-lens/main/docs/media/page-and-context.png)
 
 <details>
 <summary>View the exact Markdown</summary>
@@ -71,7 +71,7 @@ iframes, closed shadow roots, or canvas and video pixels. A snapshot covers the
 viewport and may be truncated. Traversal visits up to 3,000 elements across 40
 levels, with a soft 60 ms budget and a 12,000-character Markdown limit. Exact
 chart values need an accompanying
-[data table](docs/reference.md#charts-and-graphics) or an inspectable tooltip,
+[data table](https://github.com/opa-ai/ui-lens/blob/main/docs/reference.md#charts-and-graphics) or an inspectable tooltip,
 not the plot pixels alone. Optional page actions use HTML form controls and
 native drag-and-drop; pointer-driven drag sensors need a different integration.
 
@@ -130,11 +130,11 @@ To read the same kind of page from an agent harness, run `bun run demo` in the
 checkout and open the **Paired harness** URL it prints. Set
 `UI_LENS_PAIRING_CODE` to the printed code in a second terminal, then run
 `bun run demo:harness`. You should see the dispatch board's Markdown in that
-terminal. [Dispatch board walkthrough](examples/harness/README.md)
+terminal. [Dispatch board walkthrough](https://github.com/opa-ai/ui-lens/blob/main/examples/harness/README.md)
 
 Use
 `createUILens({ debug: true })` to inspect the captured Markdown locally.
-[Token budgets and inspector](docs/reference.md#budget)
+[Token budgets and inspector](https://github.com/opa-ai/ui-lens/blob/main/docs/reference.md#budget)
 
 ## Capabilities
 
@@ -145,7 +145,7 @@ Use
 | Interact with the page | `act()`                      | Opt in to fill, select, click, drag, or scroll within an app root. Use a fresh reference and read the page again to verify the outcome.              |
 | Capture a screenshot   | `createPageScreenshotTool()` | Supply a masked viewport capture from your host. Use the image block as a fallback when the question depends on pixels and the model accepts images. |
 
-The lens defaults to read-only. See [action policies](docs/reference.md#optional-browser-actions)
+The lens defaults to read-only. See [action policies](https://github.com/opa-ai/ui-lens/blob/main/docs/reference.md#optional-browser-actions)
 for confirmation, target lifetimes, and native drag-and-drop requirements.
 
 ### Fill fields in a form
@@ -153,14 +153,14 @@ for confirmation, target lifetimes, and native drag-and-drop requirements.
 `actOnPage` opens a form and fills the requested fields. The assistant can read
 the page again to verify the values before taking another action.
 
-![The assistant opens a form and fills the name and company fields](docs/media/edit-deal.gif)
+![The assistant opens a form and fills the name and company fields](https://raw.githubusercontent.com/opa-ai/ui-lens/main/docs/media/edit-deal.gif)
 
 ### Drag an item between columns
 
 `actOnPage` uses one reference for the item and another for the drop target.
 The assistant can read the updated board to verify that the card moved.
 
-![A card moves from one column to another](docs/media/drag-deal.gif)
+![A card moves from one column to another](https://raw.githubusercontent.com/opa-ai/ui-lens/main/docs/media/drag-deal.gif)
 
 ### Scroll to a chart and read a tooltip
 
@@ -168,12 +168,12 @@ The assistant can read the updated board to verify that the card moved.
 snapshot, the assistant can pass a tooltip reference to `inspectPageDetails` to
 get the exact text displayed at that point.
 
-![The page scrolls to a chart and the assistant returns the exact value from a data point tooltip](docs/media/inspect-tooltip.gif)
+![The page scrolls to a chart and the assistant returns the exact value from a data point tooltip](https://raw.githubusercontent.com/opa-ai/ui-lens/main/docs/media/inspect-tooltip.gif)
 
 The examples use synthetic data and require no model key. The dispatch board
 shows the Markdown alongside the app and lets you test a selection, a tooltip,
 and approved edits, drag, and scroll. The second example shows how to supply a
-masked screenshot with Playwright. [Run the examples](examples/README.md)
+masked screenshot with Playwright. [Run the examples](https://github.com/opa-ai/ui-lens/blob/main/examples/README.md)
 
 ## Integrate with an agent harness
 
@@ -188,7 +188,7 @@ socket, and returns that result in the HTTP response.
 For local development, `bun run demo` starts a Bun server with
 `createUILensBridge()` and serves the app from the bridge's own origin. On
 the paired page, initialize the lens after the app mounts. In a component,
-call the same cleanup function on unmount. [Local server](examples/harness/server.mjs)
+call the same cleanup function on unmount. [Local server](https://github.com/opa-ai/ui-lens/blob/main/examples/harness/server.mjs)
 
 ```js
 import { connectUILens, createUILens } from '@opa-ai/ui-lens';
@@ -301,31 +301,31 @@ Each tool output carries the model's `call_id`. The next request uses
 them. For another model API, adapt the tool definition and output shapes while
 preserving the tool call ID. The runnable `createAgentHarness` adapter
 demonstrates dispatch without a model key.
-[Harness adapter](examples/harness/harness.mjs)
+[Harness adapter](https://github.com/opa-ai/ui-lens/blob/main/examples/harness/harness.mjs)
 
 To enable `actOnPage`, pass `{ allowActions: true }` to both
 `createUILensTools` and `connectUILens`. Configure the lens's
 `interaction` policy with `mode: 'confirm'`, an app root, allowed actions,
 and a confirmation callback. Use a ref from the latest read, then read again
 to verify the change. For `inspectPageDetails`, enable `inspectDetails` on
-the lens and both connectors. [Browser action policy](docs/reference.md#optional-browser-actions)
+the lens and both connectors. [Browser action policy](https://github.com/opa-ai/ui-lens/blob/main/docs/reference.md#optional-browser-actions)
 
 In a deployed multi-user app, supply your authenticated tab transport to the
 connectors. Resolve the user, workspace, and tab from the agent session on
 the server, and authorize edits in the app's backend.
-[Multi-user integration](examples/harness/README.md#keep-users-and-records-isolated)
+[Multi-user integration](https://github.com/opa-ai/ui-lens/blob/main/examples/harness/README.md#keep-users-and-records-isolated)
 
 ### How the assistant gets context
 
-| Question                                            | Where the data lives                                                                                                                | How the model reads it                                                                                                    |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| “What am I looking at?”                             | Browser memory for interaction hints. The host can keep the captured Markdown for the current turn.                                 | The packaged `getPageContext` reads the connected tab. A host can also retain a snapshot captured when a message is sent. |
-| “What is this screen for?” or “How does this work?” | A reviewed `ui-lens/app-context.json` inside the application, generated using the [setup skill](skills/setup-app-context/SKILL.md). | A host-provided `getAppContext({ query })` searches the guide and returns matching descriptions, titles, and routes.      |
+| Question                                            | Where the data lives                                                                                                                                                            | How the model reads it                                                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| “What am I looking at?”                             | Browser memory for interaction hints. The host can keep the captured Markdown for the current turn.                                                                             | The packaged `getPageContext` reads the connected tab. A host can also retain a snapshot captured when a message is sent. |
+| “What is this screen for?” or “How does this work?” | A reviewed `ui-lens/app-context.json` inside the application, generated using the [setup skill](https://github.com/opa-ai/ui-lens/blob/main/skills/setup-app-context/SKILL.md). | A host-provided `getAppContext({ query })` searches the guide and returns matching descriptions, titles, and routes.      |
 
 Run the setup skill with a coding assistant that can read the application
 checkout. It traces the screens and workflows you ask about. The model gets
 the matching descriptions at runtime. Source citations stay in the guide for
-reviewers. [Set up and connect the app guide](docs/app-context.md)
+reviewers. [Set up and connect the app guide](https://github.com/opa-ai/ui-lens/blob/main/docs/app-context.md)
 
 ## Privacy and capture boundaries
 
@@ -337,15 +337,15 @@ Ordinary field values and visible page text are included. The lens withholds
 values for common credential and payment fields. Mark other sensitive fields
 with `data-ui-lens-exclude-value` or omit an entire section with
 `data-ui-lens-exclude`. Test these rules on the pages your users will share.
-[Exclusion rules](docs/reference.md#exclusions)
+[Exclusion rules](https://github.com/opa-ai/ui-lens/blob/main/docs/reference.md#exclusions)
 
 Treat captured text, tooltips, and images as untrusted tool results. A page
 can contain instructions written by someone else. Keep model instructions
 separate, confirm consequential actions with the user, and authorize each
-mutation in your backend. [Harness integration](examples/harness/README.md#keep-users-and-records-isolated)
+mutation in your backend. [Harness integration](https://github.com/opa-ai/ui-lens/blob/main/examples/harness/README.md#keep-users-and-records-isolated)
 
 DOM capture can read text and structure. For exact chart values, provide
-[a chart data table](docs/reference.md#charts-and-graphics) or an inspectable
+[a chart data table](https://github.com/opa-ai/ui-lens/blob/main/docs/reference.md#charts-and-graphics) or an inspectable
 tooltip. Canvas pixels and content inside iframes or closed shadow roots are
 outside the DOM capture. A screenshot host must apply its own pixel masks.
 
@@ -395,8 +395,8 @@ npm install /path/to/opa-ai-ui-lens-0.1.0.tgz
 
 </details>
 
-For security reports, see the [security policy](SECURITY.md).
+For security reports, see the [security policy](https://github.com/opa-ai/ui-lens/blob/main/SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/opa-ai/ui-lens/blob/main/LICENSE)
