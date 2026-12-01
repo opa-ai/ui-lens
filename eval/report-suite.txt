@@ -1,0 +1,14 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Payout reconciliation', () => {
+  test('matches clearing references', () => expect('TX-8412').toBe('TX-8412'));
+  test('rejects duplicate imports', () => expect(new Set(['B-181','B-181']).size).toBe(1));
+});
+
+test.describe('Warehouse transfers', () => {
+  test('reserves the requested quantity', async () => {
+    await test.step('Read origin inventory', () => expect(17 - 12).toBe(5));
+    await test.step('Verify reservation response', () => expect('pending').toBe('reserved'));
+  });
+  test.skip('receives a split shipment', () => {});
+});

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Change control</title>
+  <style>
+    body {
+      font: 16px system-ui;
+    }
+    table {
+      border-collapse: collapse;
+      width: 95%;
+    }
+    td,
+    th {
+      border-bottom: 1px solid #aaa;
+      text-align: left;
+      padding: 3px;
+    }
+    textarea {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+    }
+  </style>
+  <main>
+    <h1>Change control</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Request</th>
+          <th>Owner</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="save">Submit reservation</button
+    ><output role="status">Draft</output>
+    <details>
+      <summary>Audit inspector</summary>
+      <button>Internal retry 651</button>
+    </details>
+  </main>
+  <aside data-ui-lens-ignore>
+    <textarea aria-label="Ask assistant"></textarea>
+  </aside>
+  <script>
+    const rows = document.querySelector('tbody'),
+      statusLine = document.querySelector('output');
+    for (const [name, owner] of [
+      ['Renewal', 'North'],
+      ['Renewal', 'South'],
+    ]) {
+      const r = rows.insertRow();
+      r.insertCell().textContent = name;
+      r.insertCell().textContent = owner;
+      r.insertCell().innerHTML = '<input aria-label="Amount" value="10">';
+    }
+    document.querySelector('#save').onclick = () => {
+      statusLine.textContent = 'Saving';
+      setTimeout(() => {
+        statusLine.textContent = 'Rejected: capacity changed';
+      }, 40);
+    };
+  </script>
+</html>

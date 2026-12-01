@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inbound routing policy · Relay Edge</title>
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body class="routing">
+    <header>
+      <strong>Relay Edge</strong>
+      <nav aria-label="Breadcrumb">Traffic / Policies / Inbound</nav>
+      <small>Northstar workspace</small>
+    </header>
+    <main>
+      <small>Production · policy rt_inbound</small>
+      <h1>Inbound routing policy</h1>
+      <div class="bar">
+        <span>Published v17</span><span>Revision 18 in review</span
+        ><span>Owner: Edge operations</span>
+      </div>
+      <div class="cols">
+        <section class="" aria-label="Published rules">
+          <h2>Published rules</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Priority</th>
+                <th scope="col">Match</th>
+                <th scope="col">Target pool</th>
+                <th scope="col">Weight</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td>Priority / East</td>
+                <td>iad-priority</td>
+                <td>40%</td>
+              </tr>
+              <tr>
+                <td>02</td>
+                <td>Priority / West</td>
+                <td>pdx-priority</td>
+                <td>60%</td>
+              </tr>
+              <tr>
+                <td>03</td>
+                <td>Standard / East</td>
+                <td>iad-standard</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>04</td>
+                <td>Standard / West</td>
+                <td>pdx-standard</td>
+                <td>100%</td>
+              </tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Deployment history</summary>
+            <p>v17 · Applied 09:48 UTC by A. Singh</p>
+            <p>v16 · Superseded yesterday</p>
+          </details>
+        </section>
+        <section
+          class="drawer"
+          role="dialog"
+          aria-label="Edit routing override"
+        >
+          <small>REVISION 18 / OVERRIDE</small>
+          <h2>Priority / East</h2>
+          <dl>
+            <dt>Listener</dt>
+            <dd>inbound:443</dd>
+            <dt>Target</dt>
+            <dd>iad-priority</dd>
+          </dl>
+          <label>Draft weight<input id="weight" value="40%" /></label>
+          <p role="status" id="status">No local edits</p>
+          <hr />
+          <p>Approval required before rollout</p>
+          <button disabled>Publish revision</button>
+        </section>
+      </div>
+    </main>
+    <aside data-ui-lens-ignore>
+      <textarea
+        aria-label="Ask assistant"
+        placeholder="Ask assistant"
+      ></textarea>
+    </aside>
+    <script>
+      document.querySelector('#weight').oninput = () =>
+        (document.querySelector('#status').textContent = 'Unsaved changes');
+    </script>
+  </body>
+</html>

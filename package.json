@@ -1,0 +1,59 @@
+{
+  "name": "@opa-ai/ui-lens",
+  "version": "0.1.0",
+  "description": "Browser UI context for LLMs: semantic Markdown snapshots with retained text selection, hover, and pointer context.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opa-ai/ui-lens.git"
+  },
+  "homepage": "https://github.com/opa-ai/ui-lens#readme",
+  "bugs": "https://github.com/opa-ai/ui-lens/issues",
+  "packageManager": "bun@1.4.4",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "docs",
+    "examples",
+    "skills/setup-app-context",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --out-dir dist",
+    "demo": "bun run build && bun examples/harness/server.mjs",
+    "demo:harness": "bun examples/harness/harness.mjs",
+    "prepack": "npm run build",
+    "test": "bun test",
+    "test:package": "node scripts/test-package.mjs",
+    "test:browser": "bun run build && bun scripts/test-browser.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "format": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@happy-dom/global-registrator": "^21.0.4",
+    "@playwright/test": "1.64.1",
+    "@types/bun": "1.4.4",
+    "eslint": "^9.0.0",
+    "prettier": "3.8.3",
+    "tsup": "^9.0.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.72.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

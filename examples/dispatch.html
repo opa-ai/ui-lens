@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dispatch board · UI Lens example</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        color: #172630;
+        background: #eef2f4;
+      }
+      .workspace {
+        max-width: 84rem;
+        margin: auto;
+        padding: 1.5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 1.5rem;
+        align-items: start;
+      }
+      main,
+      aside {
+        background: white;
+        border: 1px solid #c4d1d8;
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        min-width: 0;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0 0 0.65rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      h2 {
+        font-size: 1rem;
+      }
+      input,
+      button {
+        font: inherit;
+        border-radius: 0.4rem;
+        border: 1px solid #7f959f;
+        padding: 0.35rem 0.55rem;
+        color: inherit;
+      }
+      button {
+        background: #ecf5f7;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      input {
+        width: 100%;
+      }
+      .form-fields,
+      .lanes {
+        margin: 1rem 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      .lane,
+      .shipment,
+      .timeline {
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        border: 1px solid #c4d1d8;
+      }
+      .lane {
+        min-height: 8.5rem;
+        background: #f5f8fa;
+      }
+      .shipment {
+        background: white;
+        cursor: grab;
+      }
+      .shipment p {
+        margin: 0.2rem 0 0;
+      }
+      .timeline {
+        max-height: 8rem;
+        overflow-y: auto;
+      }
+      .timeline ol {
+        margin: 0;
+        padding-inline-start: 1.5rem;
+      }
+      .timeline li {
+        padding: 0.4rem 0;
+      }
+      .controls {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+      pre {
+        min-height: 4rem;
+        max-height: 24rem;
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 0.75rem;
+        background: #f0f4f6;
+        border-radius: 0.4rem;
+      }
+      @media (max-width: 55rem) {
+        .workspace {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 28rem) {
+        .workspace {
+          padding: 0.75rem;
+        }
+        main,
+        aside {
+          padding: 0.75rem;
+        }
+      }
+    </style>
+    <script type="module" src="./harness/browser.mjs"></script>
+  </head>
+  <body>
+    <div class="workspace">
+      <main id="app">
+        <h1>Dispatch board</h1>
+        <p>Prepare outbound shipments and review the delivery log.</p>
+
+        <section aria-label="Shipment settings" class="form-fields">
+          <label
+            >Cartons <input id="cartons" type="number" min="1" value="4"
+          /></label>
+          <label
+            >Carrier account
+            <input value="DEMO-ACCOUNT-42" data-ui-lens-exclude-value />
+          </label>
+        </section>
+
+        <section aria-label="Shipment stages" class="lanes">
+          <section class="lane" aria-labelledby="preparing-title">
+            <h2 id="preparing-title">Preparing</h2>
+            <article
+              class="shipment"
+              id="shipment"
+              draggable="true"
+              aria-label="Shipment 1042"
+            >
+              <strong>Shipment 1042</strong>
+              <p>Destination: Austin</p>
+            </article>
+          </section>
+          <section
+            id="ready"
+            class="lane"
+            aria-labelledby="ready-title"
+            data-ui-lens-dropzone="Ready to ship"
+          >
+            <h2 id="ready-title">Ready to ship</h2>
+          </section>
+        </section>
+
+        <button type="button" title="Pickup closes at 16:30 local time.">
+          Pickup cutoff
+        </button>
+
+        <section aria-labelledby="log-title">
+          <h2 id="log-title">Delivery log</h2>
+          <div
+            class="timeline"
+            role="region"
+            aria-label="Delivery log entries"
+            tabindex="0"
+          >
+            <ol>
+              <li>09:25 · Carrier assigned</li>
+              <li>09:20 · Address verified</li>
+              <li>09:14 · Cartons counted</li>
+              <li>09:07 · Loading bay reserved</li>
+              <li>08:55 · Shipment created</li>
+            </ol>
+          </div>
+        </section>
+      </main>
+
+      <aside aria-labelledby="controls-title" data-ui-lens-ignore>
+        <h2 id="controls-title">Try UI Lens</h2>
+        <p id="harness-help" hidden>
+          In a second terminal, set the pairing code printed by the demo server
+          and run <code>bun run demo:harness</code>. The Markdown returned to
+          the harness will appear below.
+        </p>
+        <div id="local-controls" hidden>
+          <p>Select some text on the board, then read the page.</p>
+          <div class="controls">
+            <button type="button" data-demo="read">Read page</button>
+            <button type="button" data-demo="tooltip">
+              Read pickup tooltip
+            </button>
+            <button type="button" data-demo="fill">Set cartons to 8</button>
+            <button type="button" data-demo="drag">
+              Move shipment to Ready
+            </button>
+            <button type="button" data-demo="scroll">
+              Scroll delivery log
+            </button>
+          </div>
+        </div>
+        <p id="result" role="status"></p>
+        <h2>Model Markdown</h2>
+        <pre id="markdown" tabindex="0"></pre>
+      </aside>
+    </div>
+  </body>
+</html>

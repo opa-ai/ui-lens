@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reconcile payouts · Meridian Pay</title>
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body class="reconciliation">
+    <header>
+      <strong>Meridian Pay</strong>
+      <nav aria-label="Breadcrumb">Balances / Reconciliation</nav>
+      <small>Northstar workspace</small>
+    </header>
+    <main>
+      <small>November close · Operating account •• 0416</small>
+      <h1>Reconcile payouts</h1>
+      <div class="metrics">
+        <section class="" aria-label="Expected net · USD">
+          <h2>Expected net · USD</h2>
+          <b>4,850</b>
+        </section>
+        <section class="" aria-label="Bank credits · USD">
+          <h2>Bank credits · USD</h2>
+          <b>4,830</b>
+        </section>
+        <section class="" aria-label="Unmatched difference">
+          <h2>Unmatched difference</h2>
+          <b>20.00</b>
+        </section>
+      </div>
+      <div class="cols">
+        <section class="" aria-label="Payout clearing ledger">
+          <h2>Payout clearing ledger</h2>
+          <div class="bar">
+            <span>Nov 24 – 26</span><span>Settlement currency: USD</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Payout</th>
+                <th scope="col">Merchant</th>
+                <th scope="col">Gross</th>
+                <th scope="col">Fees</th>
+                <th scope="col">Net</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>B-118</td>
+                <td>Orbit</td>
+                <td>1,240</td>
+                <td>40</td>
+                <td><span id="net">1,200</span></td>
+              </tr>
+              <tr>
+                <td>B-181</td>
+                <td>Orbit</td>
+                <td>1,420</td>
+                <td>20</td>
+                <td>1,400</td>
+              </tr>
+              <tr>
+                <td>B-183</td>
+                <td>Vela</td>
+                <td>850</td>
+                <td>15</td>
+                <td>835</td>
+              </tr>
+              <tr>
+                <td>B-190</td>
+                <td>Finch</td>
+                <td>950</td>
+                <td>25</td>
+                <td>925</td>
+              </tr>
+              <tr>
+                <td>B-192</td>
+                <td>Kelso</td>
+                <td>500</td>
+                <td>10</td>
+                <td>490</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="" aria-label="Imported bank statement">
+          <h2>Imported bank statement</h2>
+          <p class="meta">Operating account · statement 113</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Bank ref.</th>
+                <th scope="col">Posted</th>
+                <th scope="col">Value date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>B-181</td>
+                <td>1,400</td>
+                <td>Nov 26</td>
+              </tr>
+              <tr>
+                <td>B-118</td>
+                <td>1,180</td>
+                <td>Nov 26</td>
+              </tr>
+              <tr>
+                <td>B-183</td>
+                <td>835</td>
+                <td>Nov 25</td>
+              </tr>
+              <tr>
+                <td>B-190</td>
+                <td>925</td>
+                <td>Nov 25</td>
+              </tr>
+              <tr>
+                <td>B-192</td>
+                <td>490</td>
+                <td>Nov 24</td>
+              </tr>
+            </tbody>
+          </table>
+          <details>
+            <summary id="review">Review B-181</summary>
+            <p>Matched automatically · bank reference TX-8412</p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <aside data-ui-lens-ignore>
+      <textarea
+        aria-label="Ask assistant"
+        placeholder="Ask assistant"
+      ></textarea>
+    </aside>
+    <script></script>
+  </body>
+</html>

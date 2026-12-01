@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Transfer TR-1086 · Stockroom</title>
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body class="inventory">
+    <header>
+      <strong>Stockroom</strong>
+      <nav aria-label="Breadcrumb">Inventory / Transfers / TR-1086</nav>
+      <small>Northstar workspace</small>
+    </header>
+    <main>
+      <small>Created Nov 26 · Fulfillment operations</small>
+      <h1>Transfer TR-1086</h1>
+      <div class="bar">
+        <span>Draft</span><span>Origin: Central depot</span
+        ><span>Destination: Annex</span>
+      </div>
+      <div class="cols">
+        <section class="" aria-label="Origin inventory">
+          <h2>Origin inventory</h2>
+          <p>SKU: Atlas · 2 of 481 lots</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Lot</th>
+                <th scope="col">Bin</th>
+                <th scope="col">On hand</th>
+                <th scope="col">Reserved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>L-07</td>
+                <td>A-04-12</td>
+                <td>17</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>L-70</td>
+                <td>B-12-01</td>
+                <td>71</td>
+                <td>21</td>
+              </tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Allocation rules</summary>
+            <p>Reserved stock stays assigned to open orders.</p>
+          </details>
+          <p hidden>INVISIBLE-LOT-442</p>
+        </section>
+        <section class="panel" aria-label="Transfer line">
+          <h2>Transfer line</h2>
+          <small>LINE 01</small>
+          <h2>Atlas</h2>
+          <dl>
+            <dt>Source lot</dt>
+            <dd>L-07</dd>
+            <dt>Ship from</dt>
+            <dd>Central depot / A-04-12</dd>
+            <dt>Receive at</dt>
+            <dd>Annex / Receiving</dd>
+          </dl>
+          <label
+            >Transfer quantity<input type="number" id="qty" min="1" value="4"
+          /></label>
+          <p id="availability" role="status"></p>
+          <button id="submit">Reserve stock</button>
+        </section>
+      </div>
+    </main>
+    <aside data-ui-lens-ignore>
+      <textarea
+        aria-label="Ask assistant"
+        placeholder="Ask assistant"
+      ></textarea>
+    </aside>
+    <script>
+      const qty = document.querySelector('#qty'),
+        statusLine = document.querySelector('#availability'),
+        submit = document.querySelector('#submit');
+      function validate() {
+        const valid = qty.valueAsNumber > 0 && qty.valueAsNumber <= 5;
+        submit.disabled = !valid;
+        statusLine.textContent = valid
+          ? 'Ready to reserve'
+          : 'Quantity exceeds available stock';
+      }
+      qty.oninput = validate;
+      validate();
+      submit.onclick = () => {
+        qty.disabled = true;
+        submit.disabled = true;
+        statusLine.textContent = 'Reserved for transfer';
+      };
+    </script>
+  </body>
+</html>

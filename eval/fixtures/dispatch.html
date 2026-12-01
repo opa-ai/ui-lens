@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ocean exceptions · Waypoint</title>
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body class="dispatch">
+    <header>
+      <strong>Waypoint</strong>
+      <nav aria-label="Breadcrumb">Freight / Control tower</nav>
+      <small>Northstar workspace</small>
+    </header>
+    <main>
+      <small>West coast South America · Shift B</small>
+      <h1>Ocean exceptions</h1>
+      <div class="bar">
+        <span>Lane: Pacific south</span><span>Assigned to my team</span>
+      </div>
+      <div class="board">
+        <section class="" aria-label="Awaiting clearance">
+          <h2>Awaiting clearance</h2>
+          <article>
+            <strong id="a">DX-56</strong>
+            <p>Lima · Customs</p>
+            <small>ETA 14:20 local</small>
+          </article>
+          <article>
+            <strong>DX-77</strong>
+            <p>Callao · Inspection</p>
+            <small>ETA 18:15 local</small>
+          </article>
+        </section>
+        <section class="" aria-label="Carrier response">
+          <h2>Carrier response</h2>
+          <article>
+            <strong id="b">DX-65</strong>
+            <p>Lima · Weather</p>
+            <small>ETA 14:02 local</small>
+          </article>
+          <article>
+            <strong>DX-72</strong>
+            <p>Pisco · Capacity</p>
+            <small>ETA 16:55 local</small>
+          </article>
+        </section>
+        <section class="" aria-label="Monitoring">
+          <h2>Monitoring</h2>
+          <article>
+            <strong>DX-84</strong>
+            <p>Callao · Late departure</p>
+            <small>ETA 20:10 local</small>
+          </article>
+        </section>
+      </div>
+      <section class="" aria-label="Resolution journal">
+        <h2>Resolution journal</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Port</th>
+              <th scope="col">Resolution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DX-56</td>
+              <td>Lima</td>
+              <td>Released yesterday</td>
+            </tr>
+            <tr>
+              <td>DX-65</td>
+              <td>Lima</td>
+              <td>Rebooked yesterday</td>
+            </tr>
+            <tr>
+              <td>DX-77</td>
+              <td>Callao</td>
+              <td>Received at depot</td>
+            </tr>
+          </tbody>
+        </table>
+        <details>
+          <summary id="hist">Export history</summary>
+          <label
+            >Format
+            <select>
+              <option>CSV</option>
+              <option>JSON</option>
+            </select></label
+          >
+        </details>
+      </section>
+    </main>
+    <aside data-ui-lens-ignore>
+      <textarea
+        aria-label="Ask assistant"
+        placeholder="Ask assistant"
+      ></textarea>
+    </aside>
+    <script></script>
+  </body>
+</html>
