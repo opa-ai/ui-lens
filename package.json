@@ -1,6 +1,6 @@
 {
   "name": "@opa-ai/ui-lens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Browser UI context for LLMs: semantic Markdown snapshots with retained text selection, hover, and pointer context.",
   "keywords": [
     "typescript",

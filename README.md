@@ -390,7 +390,7 @@ In your web app, install the tarball printed by `npm pack`. Replace the
 example path with its location on your machine.
 
 ```sh
-npm install /path/to/opa-ai-ui-lens-0.1.0.tgz
+npm install /path/to/opa-ai-ui-lens-0.1.1.tgz
 ```
 
 </details>
